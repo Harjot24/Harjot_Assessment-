@@ -1,0 +1,3 @@
+id: playwright-docs
+name: Playwright documentation smoke
+baseUrl: https://playwright.dev

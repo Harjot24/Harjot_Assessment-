@@ -1,0 +1,4 @@
+id: demo-static
+name: Local static HTML demo
+# Resolved at runtime by demo-static-page-title.yaml baseUrl override
+baseUrl: file:///placeholder

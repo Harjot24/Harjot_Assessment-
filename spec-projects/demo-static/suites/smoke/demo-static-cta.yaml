@@ -1,0 +1,17 @@
+id: demo-static-cta
+name: CTA reveals panel
+suite: smoke
+tags:
+  - smoke
+  - interaction
+baseUrl: "__DEMO_STATIC_INDEX__"
+steps:
+  - action: navigate
+    url: "__DEMO_STATIC_INDEX__"
+  - action: click
+    locator: "testid=cta"
+  - action: assertVisible
+    locator: "#panel"
+  - action: assertText
+    locator: "#panel"
+    text: Panel opened

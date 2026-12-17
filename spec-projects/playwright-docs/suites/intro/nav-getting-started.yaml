@@ -1,0 +1,15 @@
+id: nav-getting-started
+name: Navigate from intro to installation via sidebar
+suite: intro
+tags:
+  - smoke
+  - navigation
+steps:
+  - action: navigate
+    path: /docs/intro
+  - action: click
+    locator: 'role=link[name="Installation"]'
+  - action: assertVisible
+    locator: 'role=heading[name="Installing Playwright"]'
+  - action: assertUrl
+    pattern: "https://playwright.dev/docs/intro*"

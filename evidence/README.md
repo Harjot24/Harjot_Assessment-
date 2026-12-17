@@ -32,3 +32,17 @@ npm run report
 ```
 
 Failure artifacts (when any fail): Playwright writes screenshots, videos, and traces under `test-results/` (gitignored). Configure `trace` / `screenshot` / `video` in `playwright.config.ts`.
+
+## Spec-driven YAML runs
+
+| Artifact | Path |
+|----------|------|
+| Per-run folder | `evidence/spec-runs/<runId>/` (gitignored; created on MCP/CLI runs) |
+| Failure screenshot | `failure.png` |
+| Trace | `trace.zip` — `npx playwright show-trace evidence/spec-runs/<runId>/trace.zip` |
+
+Regenerate sample specs:
+
+```bash
+npm run spec:run:all
+```

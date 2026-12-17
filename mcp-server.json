@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "harjot-spec-playwright": {
+      "command": "npx",
+      "args": ["tsx", "spec-driven/mcp/server.ts"],
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "SPEC_REPO_ROOT": "${workspaceFolder}",
+        "SPEC_ARTIFACTS_DIR": "${workspaceFolder}/evidence/spec-runs"
+      }
+    }
+  }
+}
