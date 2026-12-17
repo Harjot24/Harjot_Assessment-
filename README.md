@@ -28,6 +28,9 @@ Harjot_Assessment-/
 │   └── reflection-and-review.md
 ├── manual-tests/
 │   └── manual-test-suite.md              # Deliverable 3
+├── spec-projects/                        # YAML spec-driven UI cases
+├── spec-driven/                          # Spec loader, runner, MCP server
+├── mcp-server.json                       # Cursor MCP registration template
 ├── tests/
 │   ├── ui/                               # Deliverable 4
 │   └── api/                              # Deliverable 5
@@ -91,6 +94,59 @@ Archived evidence copies: `evidence/api/playwright-report/`, `evidence/ui/playwr
 |-------|--------|
 | API | 37 passed |
 | UI | 22 passed |
+
+## Spec-driven Playwright + MCP
+
+Human- or agent-authored **YAML test cases** under `spec-projects/` are executed by a small Playwright runner and exposed to Cursor via an **MCP server**.
+
+| Piece | Location |
+|-------|----------|
+| Spec format guide | `spec-driven/SPEC_FORMAT.md` |
+| Runner + loader | `spec-driven/src/` |
+| MCP server (stdio) | `spec-driven/mcp/server.ts` |
+| Sample projects | `spec-projects/playwright-docs`, `spec-projects/demo-static` |
+| Cursor MCP config (copy into `.cursor/mcp.json`) | `mcp-server.json` |
+| Failure artifacts | `evidence/spec-runs/<runId>/` (screenshot + trace) |
+
+### NPM scripts
+
+```bash
+# Parser unit tests
+npm run spec:parser:test
+
+# CLI
+npm run spec:list
+npm run spec:run              # playwright-docs project
+npm run spec:run:demo         # local static HTML project
+npm run spec:run:all
+
+# Start MCP server on stdio (for Cursor)
+npm run mcp:spec
+```
+
+### Run MCP locally in Cursor
+
+1. `npm install` and `npx playwright install chromium`
+2. Add the server from `mcp-server.json` to your Cursor **MCP** settings (project `.cursor/mcp.json` or global config). Set `cwd` / `SPEC_REPO_ROOT` to this repository root.
+3. Restart Cursor. Tools available: `list_projects`, `list_suites`, `list_test_cases`, `run_test_case`, `run_suite`, `run_project`.
+
+### Authoring specs
+
+See `spec-driven/SPEC_FORMAT.md`. Minimal example:
+
+```yaml
+id: my-case
+name: Home page loads
+suite: smoke
+tags: [smoke]
+steps:
+  - action: navigate
+    path: /
+  - action: assertVisible
+    locator: 'role=heading[name="Welcome"]'
+```
+
+---
 
 ## Deliverables checklist
 

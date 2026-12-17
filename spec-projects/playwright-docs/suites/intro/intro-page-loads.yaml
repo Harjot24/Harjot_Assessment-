@@ -1,0 +1,13 @@
+id: intro-page-loads
+name: Intro page shows Installation heading
+suite: intro
+tags:
+  - smoke
+  - docs
+steps:
+  - action: navigate
+    path: /docs/intro
+  - action: assertVisible
+    locator: 'role=heading[name="Installation"]'
+  - action: assertUrl
+    pattern: "https://playwright.dev/docs/intro*"

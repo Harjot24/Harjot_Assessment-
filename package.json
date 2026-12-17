@@ -8,10 +8,20 @@
     "test:ui": "playwright test --project=ui-chromium",
     "test:ui:smoke": "playwright test --project=ui-chromium --grep @smoke",
     "test:all": "playwright test",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "spec:parser:test": "node --import tsx --test spec-driven/tests/parser.test.ts",
+    "spec:list": "tsx spec-driven/src/cli.ts list-projects",
+    "spec:run": "tsx spec-driven/src/cli.ts run-project playwright-docs",
+    "spec:run:demo": "tsx spec-driven/src/cli.ts run-project demo-static",
+    "spec:run:all": "tsx spec-driven/src/cli.ts run-project playwright-docs && tsx spec-driven/src/cli.ts run-project demo-static",
+    "mcp:spec": "tsx spec-driven/mcp/server.ts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.54.2",
-    "@types/node": "^22.17.0"
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "@playwright/test": "1.54.2",
+    "@types/node": "22.17.0",
+    "tsx": "4.20.3",
+    "yaml": "2.8.0",
+    "zod": "3.25.76"
   }
 }

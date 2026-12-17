@@ -1,0 +1,16 @@
+id: demo-static-page-title
+name: Static page title and tagline
+suite: smoke
+tags:
+  - smoke
+  - local
+# Use absolute file URL so Playwright does not depend on a local server.
+baseUrl: "__DEMO_STATIC_INDEX__"
+steps:
+  - action: navigate
+    url: "__DEMO_STATIC_INDEX__"
+  - action: assertVisible
+    locator: "text=Welcome to Spec Demo Shop"
+  - action: assertText
+    locator: "testid=tagline"
+    text: Human and agent readable tests
